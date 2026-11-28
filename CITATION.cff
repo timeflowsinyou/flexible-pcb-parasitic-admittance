@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: Please cite the manuscript using the metadata below.
+title: Forward-Model-Based Estimation and Compensation of Distributed Parasitic Admittances in a Flexible PCB Sensor Matrix
+type: software
+authors: &authors
+  - given-names: Xiaohu
+    family-names: Ma
+  - given-names: Guozheng
+    family-names: Wu
+  - given-names: Olfa
+    family-names: Kanoun
+  - given-names: Alice
+    family-names: Fischerauer
+  - given-names: Gerhard
+    family-names: Fischerauer
+repository-code: https://github.com/timeflowsinyou/flexible-pcb-parasitic-admittance
+preferred-citation:
+  type: unpublished
+  title: Forward-Model-Based Estimation and Compensation of Distributed Parasitic Admittances in a Flexible PCB Sensor Matrix
+  authors: *authors

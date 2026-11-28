@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 225" role="img" aria-labelledby="title">
+<title id="title">Intrinsic flexible PCB network, 14 terminals and 19 sensor branches</title>
+<rect width="650" height="225" rx="8" fill="#ffffff"/>
+<g stroke="#315a76" stroke-width="2.5">
+<line x1="55" y1="65" x2="145" y2="65"/>
+<line x1="55" y1="65" x2="55" y2="175"/>
+<line x1="145" y1="65" x2="235" y2="65"/>
+<line x1="145" y1="65" x2="145" y2="175"/>
+<line x1="235" y1="65" x2="325" y2="65"/>
+<line x1="235" y1="65" x2="235" y2="175"/>
+<line x1="325" y1="65" x2="415" y2="65"/>
+<line x1="325" y1="65" x2="325" y2="175"/>
+<line x1="415" y1="65" x2="505" y2="65"/>
+<line x1="415" y1="65" x2="415" y2="175"/>
+<line x1="505" y1="65" x2="595" y2="65"/>
+<line x1="505" y1="65" x2="505" y2="175"/>
+<line x1="595" y1="65" x2="595" y2="175"/>
+<line x1="55" y1="175" x2="145" y2="175"/>
+<line x1="145" y1="175" x2="235" y2="175"/>
+<line x1="235" y1="175" x2="325" y2="175"/>
+<line x1="325" y1="175" x2="415" y2="175"/>
+<line x1="415" y1="175" x2="505" y2="175"/>
+<line x1="505" y1="175" x2="595" y2="175"/>
+</g>
+<g font-family="sans-serif" font-size="12" fill="#173c53" text-anchor="middle">
+<text x="100" y="56">S1</text>
+<text x="70" y="124">S2</text>
+<text x="190" y="56">S3</text>
+<text x="160" y="124">S4</text>
+<text x="280" y="56">S5</text>
+<text x="250" y="124">S6</text>
+<text x="370" y="56">S7</text>
+<text x="340" y="124">S8</text>
+<text x="460" y="56">S9</text>
+<text x="430" y="124">S10</text>
+<text x="550" y="56">S11</text>
+<text x="520" y="124">S12</text>
+<text x="610" y="124">S13</text>
+<text x="100" y="166">S14</text>
+<text x="190" y="166">S15</text>
+<text x="280" y="166">S16</text>
+<text x="370" y="166">S17</text>
+<text x="460" y="166">S18</text>
+<text x="550" y="166">S19</text>
+<circle cx="55" cy="65" r="13" fill="#edf5fa" stroke="#315a76"/><text x="55" y="69" fill="#173c53">1</text>
+<circle cx="145" cy="65" r="13" fill="#edf5fa" stroke="#315a76"/><text x="145" y="69" fill="#173c53">2</text>
+<circle cx="235" cy="65" r="13" fill="#edf5fa" stroke="#315a76"/><text x="235" y="69" fill="#173c53">3</text>
+<circle cx="325" cy="65" r="13" fill="#edf5fa" stroke="#315a76"/><text x="325" y="69" fill="#173c53">4</text>
+<circle cx="415" cy="65" r="13" fill="#edf5fa" stroke="#315a76"/><text x="415" y="69" fill="#173c53">5</text>
+<circle cx="505" cy="65" r="13" fill="#edf5fa" stroke="#315a76"/><text x="505" y="69" fill="#173c53">6</text>
+<circle cx="595" cy="65" r="13" fill="#edf5fa" stroke="#315a76"/><text x="595" y="69" fill="#173c53">7</text>
+<circle cx="55" cy="175" r="13" fill="#edf5fa" stroke="#315a76"/><text x="55" y="179" fill="#173c53">8</text>
+<circle cx="145" cy="175" r="13" fill="#edf5fa" stroke="#315a76"/><text x="145" y="179" fill="#173c53">9</text>
+<circle cx="235" cy="175" r="13" fill="#edf5fa" stroke="#315a76"/><text x="235" y="179" fill="#173c53">10</text>
+<circle cx="325" cy="175" r="13" fill="#edf5fa" stroke="#315a76"/><text x="325" y="179" fill="#173c53">11</text>
+<circle cx="415" cy="175" r="13" fill="#edf5fa" stroke="#315a76"/><text x="415" y="179" fill="#173c53">12</text>
+<circle cx="505" cy="175" r="13" fill="#edf5fa" stroke="#315a76"/><text x="505" y="179" fill="#173c53">13</text>
+<circle cx="595" cy="175" r="13" fill="#245671" stroke="#315a76"/><text x="595" y="179" fill="white">14</text>
+</g>
+</svg>

@@ -2,3 +2,15 @@
 # Preserve the byte-identical publication artifacts and exclude only SVG files from
 # Git's whitespace-error classification.
 *.svg -whitespace
+
+# These archived artifacts are verified against original byte-level SHA-256 hashes.
+/data/Load_label/** -text
+/data/Multifrequency/** -text
+/data/identification/** -text
+/data/validation/** -text
+/parameters/selected_weak_s2_prior/** -text
+/src/scientific/** -text
+/results/validation/** -text
+/results/no_parasitics/** -text
+/results/figure_sources/** -text
+/figures/publication/** -text

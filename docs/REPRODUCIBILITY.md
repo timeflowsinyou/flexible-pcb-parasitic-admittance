@@ -1,5 +1,8 @@
 # Reproducibility guide
 
+See [portable execution and provenance](PORTABILITY.md) for the maintained
+commands, optional archive dependencies and tested environment.
+
 ## Scope and environment
 
 Original scientific scripts are copied byte-for-byte under `src/scientific`; their
@@ -12,15 +15,13 @@ Dependencies were derived from imports: NumPy, pandas, SciPy, Matplotlib, and Py
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python scripts/export_metadata.py
-python scripts/build_provenance_manifest.py
-python scripts/validate_repository.py --verify-provenance
-python scripts/reproduce_reported_metrics.py
-python -m compileall -q scripts src/scientific
+python -B scripts/validate_repository.py --verify-provenance
+python -B scripts/reproduce_reported_metrics.py
+python -B scripts/preflight_validation.py
 ```
 
-These checks do not run optimization. `build_provenance_manifest.py` confirms that
-every packaged research artifact is byte-identical to its original.
+These checks use the packaged provenance manifest and require no historical
+workspace. The manifest-building utility is a separate archival tool.
 
 ## Scientific dependency sequence
 
@@ -37,10 +38,9 @@ every packaged research artifact is byte-identical to its original.
 8. `E2_vs_NoParasitics_control.py` runs the diagnostic ablation.
 9. The two figure scripts generate Figs. 2–6.
 
-The preserved sources still reference the original workspace. Changing their execution
-contract without a full expensive rerun would weaken provenance. For a full rerun, use
-the documented original layout or configure copies in a separate working directory.
-Identification was not run during repository setup.
+The historical standalone drivers retain original paths. Use the maintained
+repository-relative wrappers for new validation, figure generation and complete
+checkpoint-free identification.
 
 ## Data conventions
 
@@ -71,9 +71,8 @@ Expected selected fixed-parasitics means are complex-Z L2 `0.07248932352514488`,
 `0.30721563956543607`, magnitude MAPE `0.21694665987847198`, and phase MAE
 `1.4613390296959967°`.
 
-Final Figs. 2–6 and source tables are packaged. Figure 1 remains absent pending
-redistribution approval. These checks verify saved artifacts and aggregation; they are
-not a fresh optimization or independent replication.
+See the [figure catalog](../figures/README.md) for available outputs, numerical
+reproduction status and release considerations.
 
 ### Terminology
 

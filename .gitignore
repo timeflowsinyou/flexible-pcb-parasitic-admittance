@@ -22,3 +22,16 @@ Thumbs.db
 *.log
 # Do not ignore original data intentionally; use explicit review before commits.
 results/audits/
+
+# Local runs, fit state, and credential files
+/outputs/
+/runs/
+/supporting/
+/repository_audits/
+*.pt
+*.pth
+*.ckpt
+*.temporary
+*.pem
+*.key
+credentials*.json
