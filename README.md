@@ -14,28 +14,52 @@ $$Y_{p,k}(\omega)=G_{p,k}+j\omega C_{p,k},\qquad \widehat Y_{\mathrm{meas},k}=F_
 
 *Intrinsic network schematic drawn from the packaged topology metadata. The numbers identify terminals and S1–S19 identify sensing elements. Node 14 is the solver reference.*
 
-## Identification, compensation, and calibration
+An excitation between two terminals drives current through the interconnected branches. The resulting impedance is an indirect measurement of the sensing elements along the network's current paths. A change in one branch can affect multiple terminal responses, and parasitic conductance and capacitance contribute differently to each measured path. The equivalent RC model accounts for these contributions when estimating and predicting terminal responses.
+
+## Joint intrinsic and parasitic parameter identification
 
 The joint inverse fit uses the first **644 of 804** historical states at **100 kHz**. Known loading labels determine which intrinsic branch parameters may vary by state. The fit uses a normalized complex-admittance objective and positive conductance and susceptance, with shared path parasitics estimated jointly across the states. The three parasitic initialization fractions are **0.05, 0.30, and 0.70**.
 
 The selected weak-S2-prior parameterization (historically labeled `E2`) penalizes squared log deviations of unloaded S2 conductance and susceptance from the corresponding medians of the other 18 unloaded branches in the original fit. The penalty weight is $10^{-4}$. A complete historical selection decision record is unavailable.
 
-Compensation subtracts the modeled parasitic admittance before converting back to impedance:
+```mermaid
+flowchart TD
+    subgraph ID["Historical parameter identification"]
+        H["Historical 100 kHz measurements"] --> M["Physics-based impedance-network forward model"]
+        M --> J["Joint intrinsic and parasitic fit"]
+        J --> P["Fixed path-dependent Gp and Cp"]
+    end
+    subgraph VAL["Independent experimental validation"]
+        U["Independent unloaded sweep"] --> C["Frequency-specific unloaded-reference calibration"]
+        C --> F["Fit known active branches on the training pairs"]
+        L["Independent loaded sweeps"] --> F
+        F --> E["Score complete impedance on held-out pairs"]
+    end
+    P --> C
+    P --> F
+```
+
+## Parasitic compensation
+
+Compensation subtracts the modeled parasitic admittance before converting back to impedance.
 
 $$Y_{\mathrm{comp},k}=1/Z_{\mathrm{meas},k}-Y_{p,k},\qquad Z_{\mathrm{comp},k}=1/Y_{\mathrm{comp},k}.$$
 
-For independent validation, the fitted $G_p$ and $C_p$ stay fixed. The intrinsic unloaded reference is either transferred across frequency or recalibrated using all 91 unloaded paths at each frequency.
+### Figure 2 · Unloaded terminal-pair compensation
 
-```mermaid
-flowchart LR
-    H["Historical 100 kHz measurements"] --> J["Joint intrinsic and parasitic fit"]
-    J --> P["Fixed path-dependent Gp and Cp"]
-    P --> C["Frequency-specific unloaded calibration"]
-    U["Independent unloaded sweep"] --> C
-    C --> F["Fit active branches on one pair partition"]
-    L["Loaded sweep and known active branches"] --> F
-    F --> E["Score complete impedance on the held-out partition"]
-```
+The unloaded sweep shows how removing the estimated parallel path contribution changes the measured network response.
+
+<p align="center">
+  <img src="figures/publication/Fig2_terminal_pair_compensation.png" width="700" alt="Measured, compensated, and intrinsic forward-model impedance magnitude and phase over 91 unloaded terminal pairs at 100 kHz">
+</p>
+
+*Figure 2. Measured, compensated, and intrinsic forward-calculated impedance magnitude and phase for all 91 unloaded terminal pairs at 100 kHz.*
+
+Removing the parallel term generally reduces terminal-admittance magnitude, so inversion increases impedance magnitude for most pairs. The median compensated-to-measured magnitude ratio is **1.95**. Similar pair-to-pair variations in the compensated and intrinsic forward curves support internal model consistency. Both draw on the same unloaded measurements used for calibration, so the comparison provides no independent parasitic-free ground truth.
+
+## Frequency-specific unloaded-reference calibration
+
+For independent validation, the fitted $G_p$ and $C_p$ stay fixed. The parasitic susceptance still scales with excitation frequency through $\omega C_p$. The transferred intrinsic reference keeps conductance fixed and scales susceptance linearly from 100 kHz. The recalibrated configuration uses that reference as its prior and fits the unloaded intrinsic branches using all 91 unloaded paths at each frequency. This comparison isolates the effect of adapting the intrinsic reference while holding the parasitic coefficients fixed.
 
 ## Experimental validation
 
@@ -49,13 +73,63 @@ The independent set consists of **22 separately acquired sweeps**, one unloaded 
 
 - **18.33% to 7.25%** is a **60.45% relative reduction** from recalibrating the unloaded reference while keeping parasitics fixed.
 - **30.72% to 7.25%** is **76.40% lower relative error** with parasitic modeling compared with the recalibrated no-parasitics control. That control inherits the historical intrinsic reference as its starting prior.
-- The unloaded complex-admittance calibration residual was **23.30% without** and **5.89% with** parasitics. The median ratio of compensated to measured unloaded impedance magnitude was **1.95**. The five recalibrated frequency means ranged from **6.47% to 8.73%**.
+- The unloaded complex-admittance calibration residual was **23.30% without** and **5.89% with** parasitics.
 
 Frozen-parameter reproduction recomputed **1,890 held-out evaluations** in about **90 seconds** on Windows CPU. All **8,426 numerical comparisons** passed, with zero failed or missing evaluations. Inputs were packaged measurements and fitted parameter tables. The historical checkpoint and saved validation results were unnecessary for fitting.
 
-## Publication figures
+### Figure 3 · Prediction performance across frequencies
 
-[Figure catalog and reproduction notes](figures/README.md) covers unloaded compensation (Fig. 2), frequency-dependent performance (Fig. 3), sensor-specific performance (Fig. 4), and S6 and S2–S16 loading (Figs. 5–6). The reproduced plots preserve the corrected symmetric subset for Fig. 3 and aggregate both S16 acquisitions in Fig. 4.
+The frequency comparison tests whether parasitic coefficients identified at 100 kHz remain useful from 46.4 kHz to 1 MHz when the intrinsic unloaded reference is recalibrated.
+
+<p align="center">
+  <img src="figures/publication/Fig3_frequency_validation.png" width="700" alt="Held-out complex-impedance error at five frequencies for the transferred and recalibrated unloaded references">
+</p>
+
+*Figure 3. Mean held-out complex-impedance relative L2 error at five frequencies for the transferred and frequency-specifically recalibrated unloaded references, with fixed parasitic conductances and capacitances.*
+
+The full evaluation gives the **18.33% to 7.25%** reduction in the table above, with recalibrated frequency means of **6.47–8.73%**. Figure 3 retains the historical corrected symmetric subset. For S1 at 46.4 kHz, fold 1, pair 1–2 is excluded from scoring in both configurations across all three starts. The resulting plot-specific means differ slightly from the full summary. The improvement across the evaluated frequencies supports transfer of the equivalent parasitic coefficients to the new measurement session after intrinsic calibration.
+
+### Figure 4 · Prediction performance by loaded sensor
+
+The single-element sweeps show how prediction error varies with the location of the applied load.
+
+<p align="center">
+  <img src="figures/publication/Fig4_sensorwise_holdout.png" width="700" alt="Mean held-out complex-impedance error for each of the nineteen individually loaded sensing elements">
+</p>
+
+*Figure 4. Mean held-out complex-impedance relative L2 error for each of the 19 individually loaded elements across five frequencies. The S16 bar pools both acquisitions.*
+
+The mean ranges from **5.47% for S13** to **10.96% for S2**. These values describe how well the complete model predicts terminal responses under each loading configuration. They do not establish individual sensor-parameter accuracy.
+
+### Representative Loaded-State Results
+
+#### Figure 5 · Single-sensor S6 loading
+
+The representative S6 sweep illustrates prediction when only one known sensing element changes. Only S6 is fitted, using the 46 training pairs.
+
+<p align="center">
+  <img src="figures/publication/Fig_loaded_recovery_sensor6_100000Hz_init30pct_fold0.png" width="700" alt="Measured, compensated, and intrinsic impedance magnitude and phase for single-sensor S6 loading, with hollow held-out markers">
+</p>
+
+*Figure 5. Measured, compensated, and intrinsic forward-predicted magnitude and phase for all 91 terminal pairs at 100 kHz, 30% trajectory, fold 0. Hollow markers locate the 45 held-out pairs on the intrinsic curve.*
+
+The complete forward model achieved **5.81%** complex-impedance relative L2 error on those held-out pairs for this example. The plotted intrinsic curve illustrates the compensated-domain response. The held-out score compares the complete prediction, including parasitics, with the measured impedance.
+
+#### Figure 6 · Simultaneous S2 and S16 loading
+
+The dual-load sweep tests the same framework when two known active branches are fitted jointly on the training pairs.
+
+<p align="center">
+  <img src="figures/publication/Fig_loaded_recovery_sensor2_16_100000Hz_init30pct_fold0.png" width="700" alt="Measured, compensated, and intrinsic impedance magnitude and phase for simultaneous S2 and S16 loading, with hollow held-out markers">
+</p>
+
+*Figure 6. Measured, compensated, and intrinsic forward-predicted magnitude and phase for simultaneous S2 and S16 loading at 100 kHz, 30% trajectory, fold 0. Hollow markers locate the held-out terminal pairs.*
+
+The illustrated fold had **10.85%** held-out complex-impedance relative L2 error. Across all evaluated frequencies, partitions, and starts for this sweep, the mean was **11.65%**. This demonstrates applicability to the tested simultaneous loading condition beyond single-element loading.
+
+### Figure reproduction
+
+See the [figure catalog and reproduction notes](figures/README.md) for the archived exports and source-table locations.
 
 All five figures were regenerated as PNG, PDF, and SVG. Figures 2–4 passed their numerical checks. Figures 5–6 passed for measured and compensated curves, pair identities, and held-out markers. Some fitted predictions exceeded tolerance, with maximum differences of **0.326 Ω** in a real impedance component and **0.000040°** in phase. See the [release review](docs/RELEASE_REVIEW.md) for artwork permissions.
 
